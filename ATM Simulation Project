@@ -1,0 +1,48 @@
+balance = 1000
+statement = []
+
+while True:
+    print("\n ATM MENU ")
+    print("1. Display Balance")
+    print("2. Withdraw Money")
+    print("3. Deposit Money")
+    print("4. Statement")
+    print("5. Exit")
+
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+        print("Current Balance =", balance)
+
+    elif choice == 2:
+        amount = int(input("Enter amount to withdraw: "))
+
+        if amount <= balance:
+            balance = balance - amount
+            print(amount, "withdrawn successfully")
+            statement.append(f"Withdraw: -{amount}")
+        else:
+            print("Insufficient Balance")
+
+    elif choice == 3:
+        amount = int(input("Enter amount to deposit: "))
+
+        balance = balance + amount
+        print(amount, "deposited successfully")
+        statement.append(f"Deposit: +{amount}")
+
+    elif choice == 4:
+        print("\n TRANSACTION STATEMENT ")
+
+        if len(statement) == 0:
+            print("No transactions yet")
+        else:
+            for i in statement:
+                print(i)
+
+    elif choice == 5:
+        print("Thank You for using ATM")
+        break
+
+    else:
+        print("Invalid Choice")
